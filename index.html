@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikita Horshcharuk – Portfolio</title>
+  <meta name="description" content="Portfolio of Nikita Horshcharuk, junior software developer: C#/.NET, Flutter and Unity projects with source code and demo videos.">
+  <meta property="og:title" content="Nikita Horshcharuk – Portfolio">
+  <meta property="og:description" content="C#/.NET, Flutter and Unity projects with source code and demo videos.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F1F2F6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='4' width='44' height='56' rx='8' fill='%231A1D33'/%3E%3Crect x='15' y='9' width='34' height='46' rx='5' fill='none' stroke='%236B4EFF' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='Arial' font-weight='700' font-size='18' fill='%23fff' text-anchor='middle'%3ENH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Apply the saved or system colour theme before the page paints.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top" aria-label="Back to top"><span class="brand__mark" aria-hidden="true">NH</span><span class="brand__name"></span></a>
+      <nav class="nav" aria-label="Sections"><ul class="nav__list" id="nav-list"></ul></nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero__inner">
+        <div class="hero__text" id="hero-text"></div>
+        <div class="hand" id="hand" aria-label="Projects at a glance"></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__title" id="projects-title">Projects</h2>
+          <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        </div>
+        <div class="projects" id="project-list"></div>
+        <p class="empty" id="projects-empty" hidden>No projects in this category yet.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 class="section__title" id="skills-title">Skills</h2>
+        <dl class="skills" id="skill-list"></dl>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="wrap edu-grid">
+        <div>
+          <h2 class="section__title" id="education-title">Education</h2>
+          <div id="education-list"></div>
+        </div>
+        <div>
+          <h2 class="section__title">Languages</h2>
+          <dl class="langs" id="language-list"></dl>
+        </div>
+      </div>
+    </section>
+
+    <div id="custom-sections"></div>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap footer__inner" id="footer-inner"></div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Media viewer">
+    <div class="viewer__bar">
+      <p class="viewer__title" id="viewer-title"></p>
+      <button class="viewer__close" type="button" id="viewer-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="viewer__stage" id="viewer-stage"></div>
+    <div class="viewer__foot">
+      <button class="viewer__nav" type="button" id="viewer-prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <p class="viewer__caption" id="viewer-caption"></p>
+      <button class="viewer__nav" type="button" id="viewer-next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript to show its content.</p></noscript>
+
+  <script src="data/content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+/*
+ * ============================================================
+ *  PORTFOLIO CONTENT — this is the only file you need to edit.
+ * ============================================================
+ *
+ *  • Order in this file = order on the site.
+ *  • Any field can be left out: the site simply skips it.
+ *  • Text fields understand **bold** and [link text](https://example.com).
+ *  • Images: put files in /images and write the path, e.g. 'images/neofit/login.png'.
+ *  • CV files: put PDFs in /files and list them in profile.resumes.
+ *  • Videos: paste a Google Drive or YouTube link — it opens in a player on the site.
+ *    (A Drive video must be shared as "Anyone with the link".)
+ *
+ *  After editing: commit and push — GitHub Pages updates the site in a few minutes.
+ *  To preview locally, just open index.html in a browser.
+ */
+
+window.PORTFOLIO = {
+
+  /* ---------- About you ---------- */
+  profile: {
+    name: 'Nikita Horshcharuk',
+    role: 'Junior Software Developer',
+    headline: 'I build desktop, mobile and game projects with C#/.NET, Flutter and Unity.',
+    about: [
+      'Fourth-year Software Engineering student at Kharkiv National University of Radio Electronics (NURE), graduating in 2027.',
+      'My projects include a desktop information system on SQL Server, the complete Flutter mobile clients for two team platforms, a C# game with console and GUI versions, and a Unity card game that is growing into my bachelor’s thesis.',
+      'I am looking for a junior developer position or an internship, full-time or part-time.'
+    ],
+    email: 'nikita.horshcharuk@gmail.com',
+    phone: '',            // hidden while empty — the site is public. Example: '+48 000 000 000'
+    location: '',         // optional, e.g. 'Warsaw, Poland'
+    links: [
+      { label: 'GitHub', url: 'https://github.com/lZolotoy' },
+      { label: 'University GitHub', url: 'https://github.com/NureHorshcharukNikita' }
+      // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/...' }
+    ],
+    resumes: [
+      // { label: 'Download CV (PDF)', file: 'files/Nikita_Horshcharuk_CV.pdf' }
+    ]
+  },
+
+  /* ---------- Project categories: used for colours and filters ---------- */
+  categories: {
+    game:    { label: 'Games',   color: '#6B4EFF' },
+    mobile:  { label: 'Mobile',  color: '#0B7F70' },
+    desktop: { label: 'Desktop', color: '#2B59C3' },
+    web:     { label: 'Web',     color: '#C2410C' },
+    backend: { label: 'Backend', color: '#9D174D' }
+  },
+
+  /* ---------- Projects ----------
+   * Template — copy, paste and fill in:
+   *
+   * {
+   *   id: 'my-project',                    // unique, used in links: yoursite/#my-project
+   *   title: 'My Project',
+   *   subtitle: 'Personal project',
+   *   category: 'web',                     // or several: ['web', 'backend']
+   *   typeLine: 'Solo web app',            // short line on the small card in the header
+   *   status: 'Completed',                 // e.g. 'In development', 'Functional prototype'
+   *   role: 'Solo developer',
+   *   team: '',                            // e.g. 'Team of 5'
+   *   featured: true,                      // show in the card fan at the top (optional)
+   *   summary: 'One or two sentences about the project.',
+   *   highlights: ['What you built…', 'What you built…'],
+   *   note: '',                            // small grey remark under the highlights
+   *   tech: ['JavaScript', 'HTML', 'CSS'],
+   *   teamTech: [],                        // parts of the stack built by teammates
+   *   cover: 'images/my-project/cover.png',
+   *   gallery: ['images/my-project/1.png', { src: 'images/my-project/2.png', caption: 'Settings screen' }],
+   *   demos: [{ label: 'Demo video', url: 'https://drive.google.com/file/d/…/view' }],
+   *   links: [{ label: 'GitHub', url: 'https://github.com/…' }, { label: 'Live site', url: 'https://…' }]
+   * },
+   */
+  projects: [
+    {
+      id: 'inside-the-screen',
+      title: 'Inside the Screen',
+      subtitle: 'Unity game project, complex coursework, bachelor’s thesis in progress',
+      category: 'game',
+      typeLine: 'Solo Unity game',
+      status: 'In development',
+      role: 'Solo developer',
+      summary: 'A 2D game that combines exploration with turn-based deck-building card battles. The playable alpha is ready, and the project continues as my bachelor’s thesis.',
+      highlights: [
+        'Built the core loop: 2D exploration, item-card pickups, inventory, deck building, enemy encounters and transitions to battle scenes.',
+        'Implemented card combat with action points, hand/deck/discard logic, drag-and-drop card play, damage and healing effects, enemy intent display and battle results.',
+        'Described cards, enemies, abilities, effects and conditions as ScriptableObject assets in a component-oriented architecture.',
+        'Kept player state, inventory, health and the selected deck between scenes with a runtime session system.',
+        'Prepared game design and technical documentation, including GDD materials.'
+      ],
+      tech: ['Unity', 'C#', 'Unity UI', 'TextMeshPro', 'ScriptableObject', 'OOP', 'Git'],
+      cover: '',
+      gallery: [],
+      demos: [
+        { label: 'Gameplay demo', url: 'https://drive.google.com/file/d/10c6eAP2BHz8o4eaaC-5fQVbOfi3GQfyd/view?usp=drive_link' }
+      ],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/NureHorshcharukNikita/InsideTheScreen' }
+      ]
+    },
+    {
+      id: 'neofit',
+      title: 'NeoFit Gym Management Platform',
+      subtitle: 'Project Practicum team coursework',
+      category: 'mobile',
+      typeLine: 'Team Flutter app',
+      status: 'Functional prototype',
+      role: 'Developed the entire Flutter mobile client',
+      team: 'Team of 5',
+      summary: 'A gym management and fitness tracking platform for clients, trainers, receptionists and administrators. I developed the entire Flutter mobile client.',
+      highlights: [
+        'Implemented screens and flows for authentication, profile, workouts, calorie tracking, goals, progress, subscriptions and gym information.',
+        'Managed state with Provider and set up centralised routing.',
+        'Integrated the client with the team’s ASP.NET Core REST API through Dio/HTTP services.',
+        'Worked in a separate mobile repository with branches and commits inside the team’s GitHub organization.'
+      ],
+      note: 'Some features depended on backend endpoints that were still unfinished when the coursework ended.',
+      tech: ['Flutter', 'Dart', 'Provider', 'Dio/HTTP', 'REST API', 'Android', 'Git'],
+      teamTech: ['ASP.NET Core Web API', 'Entity Framework Core', 'SQL Server', 'React/Next.js'],
+      cover: '',
+      gallery: [],
+      demos: [
+        { label: 'Mobile app demo', url: 'https://drive.google.com/file/d/1m4p5ZUGTeVITUSxEHpuO5n3p_rUAteVl/view?usp=drive_link' }
+      ],
+      links: [
+        { label: 'Mobile repository', url: 'https://github.com/NURENeoFit/Mobile' },
+        { label: 'GitHub organization', url: 'https://github.com/NURENeoFit' }
+      ]
+    },
+    {
+      id: 'computer-hardware-store',
+      title: 'Computer Hardware Store',
+      subtitle: 'Databases coursework',
+      category: 'desktop',
+      typeLine: 'Desktop app on SQL Server',
+      status: 'Feature-complete prototype',
+      role: 'Solo developer',
+      summary: 'A Windows Forms information system for a computer hardware store, connected to Microsoft SQL Server.',
+      highlights: [
+        'Implemented customer registration and login, catalogue browsing, search, filtering, sorting, shopping cart, checkout and order history.',
+        'Added an admin panel for managing store data, plus product comparison, reviews, wishlist and personalised recommendations.',
+        'Connected Microsoft SQL Server through ADO.NET and stored wishlist data in local JSON with Newtonsoft.Json.',
+        'Generated PDF receipts and price lists with iTextSharp.'
+      ],
+      tech: ['C#', '.NET Framework 4.7.2', 'Windows Forms', 'ADO.NET', 'Microsoft SQL Server', 'Newtonsoft.Json', 'iTextSharp'],
+      cover: '',
+      gallery: [],
+      demos: [
+        { label: 'Application demo', url: 'https://drive.google.com/file/d/1eE2fUslnEqpeslBnVFWz1rSw97c-b_Xp/view?usp=drive_link' }
+      ],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/lZolotoy/ComputerHardwareStore' }
+      ]
+    },
+    {
+      id: 'lode-runner',
+      title: 'Lode Runner Prototype',
+      subtitle: 'Object-oriented programming coursework',
+      category: 'game',
+      typeLine: 'C# game without an engine',
+      status: 'Playable prototype',
+      role: 'Solo developer',
+      summary: 'A playable Lode Runner-style game in C# on .NET 8, with console and GUI versions that share one game core.',
+      highlights: [
+        'Built the GUI version with SFML.Net and a console version on the same game logic.',
+        'Implemented level loading from text files, player movement, gold collection, ladders, teleports, a pause menu, save/load and configurable keyboard controls.',
+        'Programmed enemy behaviour with breadth-first search (BFS) pathfinding.'
+      ],
+      tech: ['C#', '.NET 8', 'SFML.Net', 'OOP'],
+      cover: '',
+      gallery: [],
+      demos: [
+        { label: 'GUI demo', url: 'https://drive.google.com/file/d/1JCrPLeN3Ta2GbjbiZzZFqlm8DkJZv1-k/view?usp=drive_link' },
+        { label: 'Console demo', url: 'https://drive.google.com/file/d/18xVSgIOqucXbvtIuTR1orYP1E72nCk_v/view?usp=drive_link' }
+      ],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/lZolotoy/LodeRunnerPrototype' }
+      ]
+    },
+    {
+      id: 'kinolive',
+      title: 'KinoLive Cinema Platform',
+      subtitle: 'Software Requirements Analysis team coursework',
+      category: 'mobile',
+      typeLine: 'Team Flutter app',
+      status: 'Functional prototype',
+      role: 'Developed the entire Flutter mobile client',
+      team: 'Team of 5',
+      summary: 'A cinema booking and online movie platform for customers and administrators. I developed the entire Flutter mobile client and took part in requirements analysis.',
+      highlights: [
+        'Developed the Android client in Flutter, including authentication, movie browsing, booking screens and user profiles, connected to the team’s backend API.',
+        'Took part in requirements analysis and SRS preparation: user roles, functional and non-functional requirements, constraints and analysis models.',
+        'Worked in sprints with a product backlog, task distribution and shared GitHub repositories.'
+      ],
+      note: 'Some features depended on backend endpoints that were still unfinished when the coursework ended.',
+      tech: ['Flutter', 'Dart', 'Android', 'REST API', 'Git', 'Agile/Scrum', 'SRS'],
+      teamTech: ['C#', 'ASP.NET Web API', 'Entity Framework', 'SQL Server', 'React.js', 'JavaScript', 'SASS'],
+      cover: '',
+      gallery: [],
+      demos: [
+        { label: 'Mobile app demo', url: 'https://drive.google.com/file/d/1WmTAcEblo9gYUGwuEjaW0a_W7ytWNHxz/view?usp=sharing' }
+      ],
+      links: [
+        { label: 'Mobile repository', url: 'https://github.com/Kino-Live/Mobile' },
+        { label: 'GitHub organization', url: 'https://github.com/Kino-Live' }
+      ]
+    }
+  ],
+
+  /* ---------- Skills ----------
+   * Items are plain names or { name, level }.
+   */
+  skills: [
+    { group: 'Languages', items: ['C#', 'Dart', 'JavaScript', { name: 'C/C++', level: 'basic' }, { name: 'Java', level: 'basic' }, { name: 'Python', level: 'basic' }, { name: 'PHP', level: 'basic' }] },
+    { group: '.NET and desktop', items: ['.NET 8', '.NET Framework', 'ADO.NET', { name: 'Windows Forms', level: 'basic' }, { name: 'WPF', level: 'familiar' }] },
+    { group: 'Mobile', items: ['Flutter', 'Provider', 'Dio/HTTP', { name: 'Kotlin', level: 'familiar' }] },
+    { group: 'Backend and APIs', items: ['REST APIs', 'CRUD', { name: 'ASP.NET Core', level: 'familiar' }, { name: 'Node.js', level: 'basic' }, { name: 'Express.js', level: 'basic' }, { name: 'Django', level: 'familiar' }] },
+    { group: 'Frontend', items: ['HTML', { name: 'CSS', level: 'basic' }, { name: 'React', level: 'basic' }] },
+    { group: 'Databases', items: ['Microsoft SQL Server', 'SQLite', { name: 'SQL', level: 'basic' }, { name: 'Entity Framework Core', level: 'basic' }, { name: 'MySQL', level: 'familiar' }] },
+    { group: 'Game development', items: ['Unity', 'Unity UI', 'TextMeshPro', 'ScriptableObject', 'SFML.Net', 'Game design documents'] },
+    { group: 'Tools', items: ['Git', 'GitHub', 'Visual Studio', 'SQL Server Management Studio', 'Figma', 'AI-assisted coding'] }
+  ],
+
+  /* ---------- Education ---------- */
+  education: [
+    {
+      place: 'Kharkiv National University of Radio Electronics (NURE), Kharkiv, Ukraine',
+      degree: 'Bachelor’s degree in Software Engineering, Faculty of Computer Science',
+      period: 'Fourth-year student, expected graduation 2027'
+    }
+  ],
+
+  /* ---------- Languages ---------- */
+  languages: [
+    { name: 'Ukrainian', level: 'Native' },
+    { name: 'Russian', level: 'Native' },
+    { name: 'English', level: 'B2 (preparing for IELTS)' },
+    { name: 'Polish', level: 'B1 comprehension, A1/A2 speaking (one year of formal study)' }
+  ],
+
+  /* ---------- Extra sections: add anything here ----------
+   * type: 'cards'    → grid of boxes  (items: { title, subtitle, date, text, image, link, linkLabel, tags })
+   *       'list'     → simple list    (items: { title, date, text, link, linkLabel })
+   *       'timeline' → dated entries  (items: { date, title, subtitle, text })
+   *       'text'     → paragraphs     (items: ['Paragraph one', 'Paragraph two'])
+   *
+   * Examples — remove the // to use:
+   *
+   * {
+   *   id: 'publications', title: 'Publications', type: 'list',
+   *   items: [
+   *     { title: 'Title of the conference thesis', date: '2026', text: 'Conference name, city', link: 'https://…', linkLabel: 'Read' }
+   *   ]
+   * },
+   * {
+   *   id: 'certificates', title: 'Certificates', type: 'cards',
+   *   items: [
+   *     { title: 'Course name', subtitle: 'Platform', date: '2026', image: 'images/certificates/course.png', link: 'https://…' }
+   *   ]
+   * },
+   */
+  sections: [
+  ]
+};
