@@ -21,10 +21,10 @@ window.PORTFOLIO = {
   profile: {
     name: 'Nikita Horshcharuk',
     role: 'Junior Software Developer',
-    headline: 'I build desktop, mobile and game projects with C#/.NET, Flutter and Unity.',
+    headline: 'My projects span web, mobile and desktop apps as well as games.',
     about: [
       'Fourth-year Software Engineering student at Kharkiv National University of Radio Electronics (NURE), graduating in 2027.',
-      'My projects include a desktop information system on SQL Server, the complete Flutter mobile clients for two team platforms, a C# game with console and GUI versions, and a Unity card game that is growing into my bachelor’s thesis.',
+      'My latest project, Elevate, connects React and Flutter apps to a shared ASP.NET Core API. I also built a C# desktop application with SQL Server and the complete Flutter clients for two team projects. My Unity card game is growing into my bachelor’s thesis.',
       'I am looking for a junior developer position or an internship, full-time or part-time.'
     ],
     email: 'nikita.horshcharuk@gmail.com',
@@ -75,6 +75,31 @@ window.PORTFOLIO = {
    */
   projects: [
     {
+      id: 'elevate',
+      title: 'Elevate',
+      subtitle: 'Workplace gamification platform · Software Architecture coursework',
+      category: ['web', 'backend', 'mobile'],
+      typeLine: 'Workplace gamification',
+      status: 'Functional prototype',
+      summary: 'Elevate helps teams recognise everyday work such as reviewing code or updating documentation. Each team decides which activities earn points and how members unlock badges and reach new levels.',
+      highlights: [
+        'Members can check their activity history, see why they earned a badge and compare their progress on the team leaderboard.',
+        'The React web portal lets administrators manage teams, users and reward rules.',
+        'The web portal and Flutter app share an ASP.NET Core REST API that records activities, checks badge eligibility and updates member levels.',
+        'An ESP32 prototype queues events locally for synchronisation with the API.'
+      ],
+      tech: ['C#', 'ASP.NET Core 8', 'Entity Framework Core', 'SQL Server', 'React', 'TypeScript', 'Flutter', 'Dart', 'ESP32'],
+      demos: [
+        { label: 'System overview', url: 'https://drive.google.com/file/d/1hKH9c8J8kY7UtFlEbFX5XqzQB3FL2457/view?usp=drive_link' },
+        { label: 'Web app', url: 'https://drive.google.com/file/d/1FhVyHbIOl_IRbFN2Z5AlduO_1amFMeIM/view?usp=drive_link' },
+        { label: 'Mobile app', url: 'https://drive.google.com/file/d/15YWLbOWHarUeQNb_mSsxIjQ-_vo6D9VS/view?usp=drive_link' },
+        { label: 'IoT device', url: 'https://drive.google.com/file/d/108pfolMzk_Xlj0zN6MMbjLPdJStJIn7r/view?usp=drive_link' }
+      ],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/lZolotoy/Elevate' }
+      ]
+    },
+    {
       id: 'inside-the-screen',
       title: 'Inside the Screen',
       subtitle: 'Unity game project, complex coursework, bachelor’s thesis in progress',
@@ -100,32 +125,31 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: 'neofit',
-      title: 'NeoFit Gym Management Platform',
-      subtitle: 'Project Practicum team coursework',
+      id: 'kinolive',
+      title: 'KinoLive Cinema Platform',
+      subtitle: 'Software Requirements Analysis team coursework',
       category: 'mobile',
       typeLine: 'Team Flutter app',
       status: 'Functional prototype',
       role: 'Developed the entire Flutter mobile client',
       team: 'Team of 5',
-      summary: 'A gym management and fitness tracking platform for clients, trainers, receptionists and administrators. I developed the entire Flutter mobile client.',
+      summary: 'A cinema booking and online movie platform for customers and administrators. I developed the entire Flutter mobile client and took part in requirements analysis.',
       highlights: [
-        'Implemented screens and flows for authentication, profile, workouts, calorie tracking, goals, progress, subscriptions and gym information.',
-        'Managed state with Provider and set up centralised routing.',
-        'Integrated the client with the team’s ASP.NET Core REST API through Dio/HTTP services.',
-        'Worked in a separate mobile repository with branches and commits inside the team’s GitHub organization.'
+        'Developed the Android client in Flutter, including authentication, movie browsing, booking screens and user profiles, connected to the team’s backend API.',
+        'Took part in requirements analysis and SRS preparation: user roles, functional and non-functional requirements, constraints and analysis models.',
+        'Worked in sprints with a product backlog, task distribution and shared GitHub repositories.'
       ],
       note: 'Some features depended on backend endpoints that were still unfinished when the coursework ended.',
-      tech: ['Flutter', 'Dart', 'Provider', 'Dio/HTTP', 'REST API', 'Android', 'Git'],
-      teamTech: ['ASP.NET Core Web API', 'Entity Framework Core', 'SQL Server', 'React/Next.js'],
+      tech: ['Flutter', 'Dart', 'Android', 'REST API', 'Git', 'Agile/Scrum', 'SRS'],
+      teamTech: ['C#', 'ASP.NET Web API', 'Entity Framework', 'SQL Server', 'React.js', 'JavaScript', 'SASS'],
       cover: '',
       gallery: [],
       demos: [
-        { label: 'Mobile app demo', url: 'https://drive.google.com/file/d/1m4p5ZUGTeVITUSxEHpuO5n3p_rUAteVl/view?usp=drive_link' }
+        { label: 'Mobile app demo', url: 'https://drive.google.com/file/d/1WmTAcEblo9gYUGwuEjaW0a_W7ytWNHxz/view?usp=sharing' }
       ],
       links: [
-        { label: 'Mobile repository', url: 'https://github.com/NURENeoFit/Mobile' },
-        { label: 'GitHub organization', url: 'https://github.com/NURENeoFit' }
+        { label: 'Mobile repository', url: 'https://github.com/Kino-Live/Mobile' },
+        { label: 'GitHub organization', url: 'https://github.com/Kino-Live' }
       ]
     },
     {
@@ -179,31 +203,32 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: 'kinolive',
-      title: 'KinoLive Cinema Platform',
-      subtitle: 'Software Requirements Analysis team coursework',
+      id: 'neofit',
+      title: 'NeoFit Gym Management Platform',
+      subtitle: 'Project Practicum team coursework',
       category: 'mobile',
       typeLine: 'Team Flutter app',
       status: 'Functional prototype',
       role: 'Developed the entire Flutter mobile client',
       team: 'Team of 5',
-      summary: 'A cinema booking and online movie platform for customers and administrators. I developed the entire Flutter mobile client and took part in requirements analysis.',
+      summary: 'A gym management and fitness tracking platform for clients, trainers, receptionists and administrators. I developed the entire Flutter mobile client.',
       highlights: [
-        'Developed the Android client in Flutter, including authentication, movie browsing, booking screens and user profiles, connected to the team’s backend API.',
-        'Took part in requirements analysis and SRS preparation: user roles, functional and non-functional requirements, constraints and analysis models.',
-        'Worked in sprints with a product backlog, task distribution and shared GitHub repositories.'
+        'Implemented screens and flows for authentication, profile, workouts, calorie tracking, goals, progress, subscriptions and gym information.',
+        'Managed state with Provider and set up centralised routing.',
+        'Integrated the client with the team’s ASP.NET Core REST API through Dio/HTTP services.',
+        'Worked in a separate mobile repository with branches and commits inside the team’s GitHub organization.'
       ],
       note: 'Some features depended on backend endpoints that were still unfinished when the coursework ended.',
-      tech: ['Flutter', 'Dart', 'Android', 'REST API', 'Git', 'Agile/Scrum', 'SRS'],
-      teamTech: ['C#', 'ASP.NET Web API', 'Entity Framework', 'SQL Server', 'React.js', 'JavaScript', 'SASS'],
+      tech: ['Flutter', 'Dart', 'Provider', 'Dio/HTTP', 'REST API', 'Android', 'Git'],
+      teamTech: ['ASP.NET Core Web API', 'Entity Framework Core', 'SQL Server', 'React/Next.js'],
       cover: '',
       gallery: [],
       demos: [
-        { label: 'Mobile app demo', url: 'https://drive.google.com/file/d/1WmTAcEblo9gYUGwuEjaW0a_W7ytWNHxz/view?usp=sharing' }
+        { label: 'Mobile app demo', url: 'https://drive.google.com/file/d/1m4p5ZUGTeVITUSxEHpuO5n3p_rUAteVl/view?usp=drive_link' }
       ],
       links: [
-        { label: 'Mobile repository', url: 'https://github.com/Kino-Live/Mobile' },
-        { label: 'GitHub organization', url: 'https://github.com/Kino-Live' }
+        { label: 'Mobile repository', url: 'https://github.com/NURENeoFit/Mobile' },
+        { label: 'GitHub organization', url: 'https://github.com/NURENeoFit' }
       ]
     }
   ],
