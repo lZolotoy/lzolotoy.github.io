@@ -163,18 +163,19 @@
     var hand = $('#hand');
     if (!all.length) { hand.remove(); return; }
     var featured = all.filter(function (p) { return p.featured; });
-    var cards = (featured.length ? featured : all).slice(0, 5);
+    var cards = (featured.length ? featured : all).slice(0, 6);
     var n = cards.length;
     var spread = Math.min(44, 11 * (n - 1));
     var step = n > 1 ? spread / (n - 1) : 0;
-    var gap = n > 4 ? 62 : 72;
+    var gap = n > 5 ? 52 : n > 4 ? 62 : 72;
 
     hand.innerHTML = cards.map(function (p, i) {
       var key = catKeys(p)[0] || 'other';
       var r = -spread / 2 + step * i;
       var x = (i - (n - 1) / 2) * gap;
       var y = Math.abs(r) * 1.25;
-      var cover = p.cover ? img(p.cover, '', key) : art(key);
+      var first = p.cover || imgSrc(list(p.gallery)[0]);
+      var cover = first ? img(first, '', key) : art(key);
       return '<a class="hcard" href="#' + esc(p.id || slug(p.title)) + '" style="--c:' + esc(catColor(key)) +
         ';--r:' + r.toFixed(2) + 'deg;--x:' + x.toFixed(1) + 'px;--y:' + y.toFixed(1) + 'px;--delay:' + (120 + i * 90) + 'ms">' +
         '<span class="hcard__title">' + esc(p.title) + '</span>' +
@@ -231,7 +232,7 @@
     var media = '<div class="project__media">' +
       '<div class="project__strip"><span>' + esc(keys.map(catLabel).join(' / ')) + '</span><span>' + esc(p.typeLine || '') + '</span></div>';
     if (images.length) {
-      media += '<button class="project__cover" type="button" data-gallery="' + esc(id) + '" data-index="0" aria-label="Open images of ' + esc(p.title) + '">' + img(images[0].src, p.title, key) + '</button>';
+      media += '<button class="project__cover" type="button" data-gallery="' + esc(id) + '" data-index="0" aria-label="Open images of ' + esc(p.title) + '">' + images.slice(0, 3).map(function (g, i) { return img(g.src, i ? '' : p.title, key); }).join('') + '</button>';
       var rest = images.slice(1);
       if (rest.length) {
         var shown = rest.slice(0, 4);
@@ -415,6 +416,14 @@
     $('#footer-inner').innerHTML = h;
   }
 
+  // phone screenshots are tall: three of them stand side by side instead of one cropped picture
+  function setupCovers() {
+    document.querySelectorAll('.project__cover img:first-child').forEach(function (im) {
+      var look = function () { if (im.naturalHeight > im.naturalWidth * 1.3) im.parentNode.classList.add('is-phone'); };
+      look(); im.addEventListener('load', look);
+    });
+  }
+
   /* ---------- theme ---------- */
   function setupTheme() {
     var btn = $('#theme-toggle');
@@ -423,7 +432,7 @@
       btn.innerHTML = dark ? ICONS.sun : ICONS.moon;
       btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', dark ? '#14162B' : '#F1F2F6');
+      if (meta) meta.setAttribute('content', dark ? '#0F0B2A' : '#F1ECFF');
     }
     btn.addEventListener('click', function () {
       var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -527,6 +536,7 @@
   renderHero();
   renderHand();
   renderProjects();
+  setupCovers();
   renderSkills();
   renderEducation();
   renderSections();

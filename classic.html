@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikita Horshcharuk – Portfolio</title>
+  <meta name="description" content="Portfolio of Nikita Horshcharuk, junior software developer: C#/.NET, Flutter and Unity projects with source code and demo videos.">
+  <meta property="og:title" content="Nikita Horshcharuk – Portfolio">
+  <meta property="og:description" content="C#/.NET, Flutter and Unity projects with source code and demo videos.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0F0B2A">
+  <link rel="canonical" href="https://lzolotoy.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M13 40h22l2.500 5h-27z' fill='%23A99A85'/%3E%3Crect x='18' y='35' width='12' height='6' fill='%238F8170'/%3E%3Crect x='3' y='3' width='42' height='34' rx='6' fill='%23E9DDC9'/%3E%3Cpath d='M3 30v1a6 6 0 0 0 6 6h30a6 6 0 0 0 6-6v-1z' fill='%23CDBDA8'/%3E%3Crect x='8' y='8' width='32' height='21' rx='3.500' fill='%231B1147'/%3E%3Crect x='10' y='10' width='28' height='17' rx='2.500' fill='%236B4EFF'/%3E%3Cpath d='M10 22l7-6 6 5 5-4 10 7v.500a2.500 2.500 0 0 1-2.500 2.500h-23a2.500 2.500 0 0 1-2.500-2.500z' fill='%23FF7DB4'/%3E%3Ccircle cx='31' cy='14.500' r='2.300' fill='%23FFD27A'/%3E%3Ccircle cx='38' cy='33' r='1.500' fill='%232BA35B'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Dark like the 3D version, unless the visitor has chosen the light theme here.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 40h22l2.500 5h-27z" fill="#A99A85"/><rect x="18" y="35" width="12" height="6" fill="#8F8170"/><rect x="3" y="3" width="42" height="34" rx="6" fill="#E9DDC9"/><path d="M3 30v1a6 6 0 0 0 6 6h30a6 6 0 0 0 6-6v-1z" fill="#CDBDA8"/><rect x="8" y="8" width="32" height="21" rx="3.500" fill="#1B1147"/><rect x="10" y="10" width="28" height="17" rx="2.500" fill="#6B4EFF"/><path d="M10 22l7-6 6 5 5-4 10 7v.500a2.500 2.500 0 0 1-2.500 2.500h-23a2.500 2.500 0 0 1-2.500-2.500z" fill="#FF7DB4"/><circle cx="31" cy="14.500" r="2.300" fill="#FFD27A"/><circle cx="38" cy="33" r="1.500" fill="#2BA35B"/></svg><span class="brand__name"></span></a>
+      <nav class="nav" aria-label="Sections"><ul class="nav__list" id="nav-list"></ul></nav>
+      <a class="to-3d" href="index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.500v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>3D version</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero__inner">
+        <div class="hero__text" id="hero-text"></div>
+        <div class="hand" id="hand" aria-label="Projects at a glance"></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__title" id="projects-title">Projects</h2>
+          <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        </div>
+        <div class="projects" id="project-list"></div>
+        <p class="empty" id="projects-empty" hidden>No projects in this category yet.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 class="section__title" id="skills-title">Skills</h2>
+        <dl class="skills" id="skill-list"></dl>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="wrap edu-grid">
+        <div>
+          <h2 class="section__title" id="education-title">Education</h2>
+          <div id="education-list"></div>
+        </div>
+        <div>
+          <h2 class="section__title">Languages</h2>
+          <dl class="langs" id="language-list"></dl>
+        </div>
+      </div>
+    </section>
+
+    <div id="custom-sections"></div>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap footer__inner" id="footer-inner"></div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Media viewer">
+    <div class="viewer__bar">
+      <p class="viewer__title" id="viewer-title"></p>
+      <button class="viewer__close" type="button" id="viewer-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="viewer__stage" id="viewer-stage"></div>
+    <div class="viewer__foot">
+      <button class="viewer__nav" type="button" id="viewer-prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <p class="viewer__caption" id="viewer-caption"></p>
+      <button class="viewer__nav" type="button" id="viewer-next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript to show its content.</p></noscript>
+
+  <script src="data/content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,19 +1,26 @@
 # Nikita Horshcharuk – Portfolio
 
-Static portfolio site for GitHub Pages. No build step and no dependencies: plain HTML, CSS and JavaScript.
+3D portfolio for GitHub Pages. The monitor in the room shows several worlds (Games, Software, Mobile); pick one and the camera dives into the screen and flies over the islands of that world, one island per project. Smaller icons on the same screen open Skills, About and Contact. Built with Three.js; all models and all sounds are made in code.
 
 **Live site:** https://lzolotoy.github.io
 
 ## Structure
 
 ```
-index.html            page skeleton (rarely needs changes)
-data/content.js       ALL CONTENT — edit this file
-assets/css/style.css  design
-assets/js/app.js      renders the page from data/content.js
-images/               screenshots and covers
-files/                CV files (PDF) for download
-.nojekyll             tells GitHub Pages to serve files as they are
+index.html            3D site
+classic.html          simple version of the same content, without 3D
+data/content.js       ALL CONTENT — edit this file (feeds both versions)
+assets/js/world.js    built 3D site (do not edit by hand)
+assets/css/world.css  design of the 3D site
+assets/js/app.js, assets/css/style.css   simple version
+assets/fonts/         Tektur and Onest (SIL Open Font License)
+src/                  source code of the 3D world
+  main.js             page, routes, links, menu
+  world.js, room.js   scene, camera, room with the monitor
+  islands.js          one builder per island
+  themes.js, sky.js, decor.js   sky, horizon and flying details of every world
+  sound.js            background tracks and effects (Web Audio)
+images/, files/       screenshots; CV files (PDF) for download
 ```
 
 ## Editing content
@@ -23,6 +30,22 @@ Everything lives in `data/content.js`. Open `index.html` in a browser to preview
 ### Add a project
 
 Copy the template from the comment above `projects: [` and paste it into the list. The order in the file is the order on the site. Only `title` is required; leave out any field you don't need.
+
+A new project gets its own island automatically, chosen by category. Set `world` to pick another one: `web`, `desktop`, `mobile`, `backend` or `game`. The hand-made islands are `tower`, `towerApp`, `battle`, `cinema`, `hardware`, `platformer` and `gym`.
+
+Set `sphere` to choose the world: `sphere: 'games'`, or several: `sphere: ['software', 'mobile']`. The project appears in every listed world and in the deck of each; the **Projects** island (`/#projects`) shows it once, and `/#project-id` opens the first world of the list. Without `sphere` the world is chosen by category. A misspelled world is reported in the browser console.
+
+For a project in several worlds `focus` can change its look in one of them: `focus: { mobile: { world: 'towerApp', demo: 'Mobile app', tech: ['Flutter', 'Dart'] } }` puts another island there and highlights that demo button and those technologies. The texts stay the same.
+
+### Add a world
+
+Add one line to `spheres` in `data/content.js` and use its `id` in the `sphere` field of projects. No build is needed.
+
+```js
+{ id: 'fullstack', title: 'Full-stack', color: '#C2410C', icon: 'web' }
+```
+
+The icon on the monitor, the menu item, the route, the link `/#fullstack` and the exit at the end of the other worlds appear automatically. `theme` sets the sky and the background sound: `arcade`, `circuit`, `breeze`, `polar` or `sunset`; without it the site takes a free one. `order` lists the ids of projects that go first. A world without projects is hidden.
 
 ### Add screenshots
 
@@ -79,6 +102,19 @@ Add an entry to `categories` with a label and a colour, then use its key in a pr
 ### Formatting inside text
 
 `**bold**` and `[link text](https://example.com)` work in summaries, highlights and section texts.
+
+## Changing the 3D world
+
+Only needed when you edit files in `src/`. Content changes do not need a build.
+
+```
+npm install
+npm run build
+```
+
+## Sound
+
+Off by default; the button in the header turns it on and the choice is kept in the browser. Every sound is synthesised in `src/sound.js`: there are no audio files and nothing to credit.
 
 ## Publishing on GitHub Pages
 
