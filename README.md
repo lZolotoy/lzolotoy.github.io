@@ -70,6 +70,19 @@ demos: [{ label: 'Gameplay demo', url: 'https://drive.google.com/file/d/…/view
 
 Google Drive, YouTube and Vimeo links open in a player on the page. A Drive video must be shared as "Anyone with the link".
 
+### Show statistics instead of a link
+
+For a project with private code add `stats` and leave out `links`. With both fields the card shows both; with only `links` it looks as before.
+
+```js
+stats: {
+  items: [{ value: '245', label: 'commits' }, { value: '92', label: 'active days' }],
+  note: 'Source code is private.'
+}
+```
+
+The numbers are plain text, so update them by hand. Up to four fit in one row. Everything in `data/content.js` is public.
+
 ### Add a CV for download
 
 Put the PDF in `files/` and add it to `profile.resumes`:

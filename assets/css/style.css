@@ -352,6 +352,12 @@ button.project__cover { cursor: zoom-in; }
 .team-tech__label { font-size: .86rem; color: var(--muted); margin-right: 2px; }
 .team-tech .chip { background: none; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--muted); }
 
+.stats { margin-top: 1.2em; }
+.stats ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.stats b { display: block; font: 700 1.5rem/1.15 var(--font-display); }
+.stats span { display: block; font-size: .87rem; line-height: 1.3; color: var(--muted); }
+.stats p { margin: .7em 0 0; font-size: .87rem; color: var(--muted); }
+
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2em; }
 
 /* ---------- Skills ---------- */

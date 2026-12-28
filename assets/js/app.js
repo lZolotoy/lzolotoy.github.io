@@ -218,6 +218,15 @@
   /* ---------- projects ---------- */
   var galleries = {};
 
+  // Numbers about a project, shown next to its links or instead of them
+  function statsHtml(s) {
+    var items = list(s && s.items).filter(function (x) { return x && x.value != null && x.value !== ''; });
+    if (!items.length) return '';
+    return '<div class="stats"><ul aria-label="Project statistics">' + items.map(function (x) {
+      return '<li><b>' + esc(x.value) + '</b> <span>' + esc(x.label || '') + '</span></li>';
+    }).join('') + '</ul>' + (s.note ? '<p>' + fmt(s.note) + '</p>' : '') + '</div>';
+  }
+
   function renderProject(p) {
     var id = p.id || slug(p.title);
     var keys = catKeys(p);
@@ -265,6 +274,8 @@
     if (tech.length) body += '<ul class="chips" aria-label="Technologies">' + tech.map(function (t) { return '<li class="chip">' + esc(t) + '</li>'; }).join('') + '</ul>';
     var team = list(p.teamTech);
     if (team.length) body += '<div class="team-tech"><span class="team-tech__label">Team platform:</span>' + team.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>';
+
+    body += statsHtml(p.stats);
 
     var links = '';
     list(p.demos).forEach(function (d, i) {

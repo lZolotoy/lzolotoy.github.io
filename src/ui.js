@@ -63,6 +63,11 @@ export function heroHtml(P, S, pages) {
   return `<div class="shade" aria-hidden="true"></div><div class="hero"><h1 class="hero__name">${first.map((x) => `<span>${esc(x)}</span>`).join(' ')}</h1>${P.role ? `<p class="hero__role">${esc(P.role)}</p>` : ''}${P.headline ? `<p class="hero__line">${fmt(P.headline)}</p>` : ''}<div class="btns">${contactButtons(P, true)}</div></div>${S.length ? deskHtml(S, pages) : ''}<p class="cue" aria-hidden="true"><span class="cue__w"></span><span>${S.length > 1 ? 'Choose a world on the screen or scroll to enter' : 'Scroll to enter'} <b id="cue-world"></b></span></p>`;
 }
 
+// numbers about a project, shown next to its links or instead of them
+function statsHtml(s) {
+  const items = list(s && s.items).filter((x) => x && x.value != null && x.value !== ''); if (!items.length) return '';
+  return `<div class="stats"><ul aria-label="Project statistics">${items.map((x) => `<li><b>${esc(x.value)}</b> <span>${esc(x.label || '')}</span></li>`).join('')}</ul>${s.note ? `<p>${fmt(s.note)}</p>` : ''}</div>`;
+}
 const galleries = {}; const src = (g) => (typeof g === 'string' ? g : (g && g.src) || '');
 export function projectCard(p, CATS) {
   const id = p.id || slug(p.title), keys = catKeys(p), c = (CATS[keys[0]] || {}).color || '#6B4EFF', imgs = [];
@@ -76,7 +81,7 @@ export function projectCard(p, CATS) {
     <div class="pcard__side pcard__front"><header class="pcard__head"><h2>${esc(p.title)}</h2></header><div class="pcard__body"><div class="pcard__scroll">
       <p class="pcard__type"><span>${esc(keys.map((k) => (CATS[k] || {}).label || k).join(' / '))}</span>${p.status ? `<strong>${esc(p.status)}</strong>` : ''}</p>
       ${p.cover ? `<button class="pcard__cover" type="button" data-gallery="${esc(id)}" data-index="0" aria-label="Open images of ${esc(p.title)}"><img src="${esc(safeUrl(p.cover))}" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>` : ''}
-      ${p.summary ? `<p class="pcard__text">${fmt(p.summary)}</p>` : ''}${facts.length ? `<p class="pcard__facts">${facts.map(esc).join('<br>')}</p>` : ''}
+      ${p.summary ? `<p class="pcard__text">${fmt(p.summary)}</p>` : ''}${facts.length ? `<p class="pcard__facts">${facts.map(esc).join('<br>')}</p>` : ''}${statsHtml(p.stats)}
       ${tech.length ? `<ul class="chips" aria-label="Technologies">${tech.map((t) => `<li data-tech="${esc(t)}">${esc(t)}</li>`).join('')}</ul>` : ''}</div><div class="btns">${act}</div></div>${back ? `<button class="flip" type="button" data-flip>${ICONS.flip}What I built</button>` : ''}</div>
     <div class="pcard__side pcard__back"><header class="pcard__head"><h3>What I built</h3></header><div class="pcard__body" tabindex="-1">
       ${p.subtitle ? `<p class="pcard__sub">${fmt(p.subtitle)}</p>` : ''}${hl.length ? `<ul class="hl">${hl.map((t) => `<li>${fmt(t)}</li>`).join('')}</ul>` : ''}${p.note ? `<p class="pcard__note">${fmt(p.note)}</p>` : ''}

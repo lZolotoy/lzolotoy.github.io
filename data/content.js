@@ -101,7 +101,11 @@ window.PORTFOLIO = {
    *   cover: 'images/my-project/cover.png',
    *   gallery: ['images/my-project/1.png', { src: 'images/my-project/2.png', caption: 'Settings screen' }],
    *   demos: [{ label: 'Demo video', url: 'https://drive.google.com/file/d/…/view' }],
-   *   links: [{ label: 'GitHub', url: 'https://github.com/…' }, { label: 'Live site', url: 'https://…' }]
+   *   links: [{ label: 'GitHub', url: 'https://github.com/…' }, { label: 'Live site', url: 'https://…' }],
+   *   stats: {                             // numbers on the card, e.g. when the code is private.
+   *     items: [{ value: '120', label: 'commits' }, { value: '300', label: 'hours' }],
+   *     note: 'Source code is private.'    // small remark under the numbers (optional)
+   *   }                                    // Show links, stats or both: leave out the field you don't need
    * },
    */
   projects: [
@@ -168,8 +172,15 @@ window.PORTFOLIO = {
       demos: [
         { label: 'Gameplay demo', url: 'https://drive.google.com/file/d/10c6eAP2BHz8o4eaaC-5fQVbOfi3GQfyd/view?usp=drive_link' }
       ],
-      links: [
-      ]
+      stats: {
+        items: [
+          { value: '245', label: 'commits' },
+          { value: '92', label: 'active days' },
+          { value: '60K', label: 'lines of C#' },
+          { value: '477', label: 'scripts' }
+        ],
+        note: 'March – December 2026'
+      }
     },
     {
       id: 'kinolive',

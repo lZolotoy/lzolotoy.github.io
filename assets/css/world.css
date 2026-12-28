@@ -93,6 +93,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .pcard__front .chips{margin-bottom:16px}.pcard__sub,.pcard__note{font-size:14px;color:var(--soft);margin-bottom:12px}
 .hl{display:grid;gap:9px;margin-bottom:14px;font-size:15px;line-height:1.45}.hl li{padding-left:20px;position:relative}.hl li::before{content:"";position:absolute;left:2px;top:.42em;width:8px;height:8px;background:var(--c);transform:rotate(45deg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips+.pcard__note{margin:14px 0 8px}.chips li{padding:4px 9px;border-radius:7px;background:#E9E4F9;font-size:13.5px;font-weight:500}.chips li.is-focus{background:var(--c);color:#fff}.chips--soft li{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--soft)}
+.stats{margin-bottom:14px}.stats ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px 10px}.stats b{display:block;font:700 21px/1.15 var(--disp)}.stats span{display:block;font-size:13px;line-height:1.25;color:var(--soft)}.stats p{margin-top:7px;font-size:13px;line-height:1.35;color:var(--soft)}
 
 /* panels */
 .panel{width:min(560px,42vw);max-height:calc(var(--vh) - 168px);overflow:auto;padding:24px 28px;background:rgba(248,246,254,.985)/* not fully opaque on purpose: Chrome cuts a hole in the canvas behind opaque scrollers */;border-radius:22px;box-shadow:0 26px 60px -18px rgba(15,8,50,.6);opacity:0;transform:translateY(50px);transition:opacity .45s,transform .7s cubic-bezier(.2,.9,.3,1);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
